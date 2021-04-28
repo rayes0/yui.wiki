@@ -1,19 +1,18 @@
 # Configuration
 
-yui will look for a configuration file at one of the following places, in this order:
+yui will look for a configuration file at one of the following places, in the following order:
 
 1. `$HOME/.yuirc`
-2. `$XDG_CONFIG_DIR/yui/yuirc`
+2. `$XDG_CONFIG_HOME/yui/yuirc`
 3. `$HOME/.config/yui/yuirc`
 
-Note that none of these are created automatically, you will have to manually create them.
+Note that none of these are created automatically, you will have to manually create them. A default `yuirc` is provided in the `examples` folder.
 
 Configuration is done in a section of the file denoted by `set BEGINBLOCK` and `set ENDBLOCK`, as shown below:
 
 ```sh
 set STARTBLOCK
 
-# Comments still work like they normally do
 completion_type=list
 bracketed_paste=true
 
@@ -30,11 +29,10 @@ hinting_color=brightblack
 set ENDBLOCK
 ```
 
-At runtime, configuration can be specified by using the `set` builtin. Changes will take effect immediately:
+At runtime, configuration can be specified using the `set` builtin. Changes will take effect immediately:
 
 ```sh
 $ set edit_mode=vi
-# multiple options can be specified in one command
 $ set keyseq_timeout=0 completion_limit=100
 ```
 
@@ -56,24 +54,22 @@ Here is a list of all the currently available options:
 
 `hinting_color=(color)` - The color for the hint text. Default: BrightBlack. Can be one of the following values, corresponding to your terminal colors:
 
-```
-Black
-Red
-Green
-Yellow
-Blue
-Magenta
-Cyan
-White
-BrightBlack
-BrightRed
-BrightGreen
-BrightYellow
-BrightBlue
-BrightMagenta
-BrightCyan
-BrightWhite
-```
+- Black
+- Red
+- Green
+- Yellow
+- Blue
+- Magenta
+- Cyan
+- White
+- BrightBlack
+- BrightRed
+- BrightGreen
+- BrightYellow
+- BrightBlue
+- BrightMagenta
+- BrightCyan
+- BrightWhite
 
 `keyseq_timeout=(integer)` - The timeout for ambiguous key sequences. Default: 10
 
