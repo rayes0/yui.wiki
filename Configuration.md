@@ -8,7 +8,13 @@ yui will look for a configuration file at one of the following places, in the fo
 
 Note that none of these are created automatically, you will have to manually create them. A default `yuirc` is provided in the `examples` folder.
 
-Configuration is done in a section of the file denoted by `set BEGINBLOCK` and `set ENDBLOCK`, as shown below:
+Similarly to `.bashrc`, the `.yuirc` file is just a yui script. You can set individual options like this:
+
+```sh
+set hist_ign_space=false
+```
+
+Extensive configuration can be done in a special section of the file denoted by `set STARTBLOCK` and `set ENDBLOCK`:
 
 ```sh
 set STARTBLOCK
