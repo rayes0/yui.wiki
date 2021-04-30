@@ -48,51 +48,75 @@ Changes made at runtime using `set` affect the current session only. If you open
 
 Here is a list of all the currently available options:
 
-`hist_ign_space=(true|false)` - Don't add command to history if command is prefixed with a space. Default: true
+`hist_ign_space=(true|false)`
 
-`hist_ign_dups=(true|false)` - Don't add duplicate commands to history. Default: false
+  - Don't add command to history if command is prefixed with a space. Default: true
 
-`hist_max_size=(integer)` - Maximum size for the history file. Default: 1000
+`hist_ign_dups=(true|false)`
 
-`completion_type=(list|circular)` - Whether to use bash-like list completions, or zsh-like circular completions. Default: list
+  - Don't add duplicate commands to history. Default: false
 
-`completion_limit=(integer)` - The number of possible completions before prompting the user whether they should be displayed. Only has effect when `completion_type=list`. Default: 50
+`hist_max_size=(integer)`
 
-`hinting_color=(color)` - The color for the hint text. Default: BrightBlack. Can be one of the following values, corresponding to your terminal colors:
+  - Maximum size for the history file. Default: 1000
 
-- Black
-- Red
-- Green
-- Yellow
-- Blue
-- Magenta
-- Cyan
-- White
-- BrightBlack
-- BrightRed
-- BrightGreen
-- BrightYellow
-- BrightBlue
-- BrightMagenta
-- BrightCyan
-- BrightWhite
+`completion_type=(list|circular)`
 
-`keyseq_timeout=(integer)` - The timeout for ambiguous key sequences. Default: 10
+  - Whether to use bash-like list completions, or zsh-like circular completions. Default: list
 
-`edit_mode=(vi|emacs)` - Which readline editing mode to use. Default: emacs
+`completion_limit=(integer)`
 
-`auto_add_history=(true|false)` - Whether or not lines are automatically added to history. Default: false
+  - The number of possible completions before prompting the user whether they should be displayed. Only has effect when `completion_type=list`. Default: 50
 
-`bell_style=(audible|none|visible)` - The type of terminal bell style to use. Default: none
+`hinting_color=(color)`
 
-`color_mode=(enabled|forced|disabled)` - Whether colors should be enabled or not. Default: enabled
+  - The color for the hint text. Default: BrightBlack. Can be one of the following values, corresponding to your terminal colors: Black, Red, Green, Yellow, Blue, Magenta, Cyan, White, BrightBlack, BrightRed, BrightGreen, BrightYellow,  BrightBlue, BrightMagenta, BrightCyan, BrightWhite
 
-- `enabled`: display colors if terminal is supported
-- `forced`: display colors even if terminal is not supported
-- `disabled`: don't display colors, even if terminal is supported
+`keyseq_timeout=(integer)`
 
-`tab_stop=(integer)` - Number of horizontal characters taken up by a tab. Default: 8
+  - The timeout for ambiguous key sequences. Default: 10
 
-`check_cur_pos=(true|false)` - Check if cursor is at the leftmost position before displaying prompt to avoid overwriting output without a newline. You probably want to set this to true if you want to see output of commands that don't print a newline at the end (eg: `printf`). Default: false
+`edit_mode=(vi|emacs)`
 
-`bracketed_paste=(true|false)` - Whether or not to use readline's bracketed paste, which will insert pasted text as a single unit rather than character by character. Can prevent accidental execution of escape sequences and edit keybindings. Default: true
+  - Which readline editing mode to use. Default: emacs
+
+`auto_add_history=(true|false)`
+
+  - Whether or not lines are automatically added to history. Default: false
+
+`bell_style=(audible|none|visible)`
+
+  - The type of terminal bell style to use. Default: none
+
+`color_mode=(enabled|forced|disabled)`
+
+  - Whether colors should be enabled or not. Default: enabled. Can be one of:
+   - `enabled`: display colors if terminal is supported
+   - `forced`: display colors even if terminal is not supported
+   - `disabled`: don't display colors, even if terminal is supported
+
+`tab_stop=(integer)`
+
+  - Number of horizontal characters taken up by a tab. Default: 8
+
+`check_cur_pos=(true|false)`
+
+  - Check if cursor is at the leftmost position before displaying prompt to avoid overwriting output without a newline. You probably want to set this to true if you want to see output of commands that don't print a newline at the end (eg: `printf`). Default: false
+
+`bracketed_paste=(true|false)`
+
+  - Whether or not to use readline's bracketed paste, which will insert pasted text as a single unit rather than character by character. Can prevent accidental execution of escape sequences and edit keybindings. Default: true
+
+## Aliases
+
+Aliases can be specified in bulk similarly to settings with the `alias STARTBLOCK` and `alias ENDBLOCK`.
+
+```sh
+alias STARTBLOCK
+
+ls='ls -color=auto'
+ll='ls -al'
+grep='grep --color=auto'
+
+alias ENDBLOCK
+```
